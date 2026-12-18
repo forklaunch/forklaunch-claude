@@ -7,5 +7,13 @@
     "url": "https://www.forklaunch.com"
   },
   "homepage": "https://www.forklaunch.com",
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "ForkLaunch",
+  "repository": "https://github.com/forklaunch/forklaunch-claude",
+  "keywords": [
+    "forklaunch",
+    "release-readiness",
+    "report-cards",
+    "developer-tools"
+  ]
 }
