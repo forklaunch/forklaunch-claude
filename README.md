@@ -1,35 +1,35 @@
 # ForkLaunch for Claude Code
 
-Read a ForkLaunch report card, identify gaps in coverage and compare two releases before deciding what to verify next. You can also run an offline check in a trusted project with the ForkLaunch CLI.
+Plan a ForkLaunch app, design APIs and access controls, prepare a deployment and compare release reports. Get a step-by-step plan from a description or redacted example. Use version-specific guidance from forklaunch context when available.
 
-## Get started
+Clone https://github.com/forklaunch/forklaunch-claude and run `claude --plugin-dir ./forklaunch-claude` from the parent directory.
 
-For local testing, run `claude --plugin-dir ./forklaunch` from the parent of this folder. Try `/forklaunch:forklaunch-readiness` or `/forklaunch:forklaunch-compare`.
+## Try it
 
-1. Ask “Show me a sample ForkLaunch release review using fictional data.”
-2. Paste the two columns from [the example](EXAMPLE.md). Ask “Compare these ForkLaunch cards. Which criteria changed?”
-3. Remove the reminders module from the second column. Ask “Did the release improve?” Check that the answer calls out the change in coverage.
+- Plan my first ForkLaunch app for team bookings.
+- How should I protect a tenant-scoped ForkLaunch endpoint?
+- Compare these two ForkLaunch cards. Did coverage change?
 
-For your own report, include the revision, assessment mode, CLI version, recognized modules, criterion IDs, statuses and caveat. Remove secrets, personal details and private source code. [How ForkLaunch scores work](https://www.forklaunch.com/docs/platform/score)
+The first prompt should produce a small service plan and acceptance test. The second should cover allowed and denied requests. Use [fictional reports](EXAMPLE.md) for the third.
 
-## Optional local check
+## How context works
 
-Start in a trusted project with the [ForkLaunch CLI](https://www.forklaunch.com/docs/getting-started) already installed. Ask “Run an offline ForkLaunch check on this project and explain its coverage.” The assistant checks the version and supported flags before using `forklaunch score --offline --json`. Local execution depends on the host and its permissions. If unavailable, paste a redacted summary instead.
+Seven workflows cover 39 CLI skills. Two more read and compare score reports. These are independent MIT instructions. The CLI pack is separate. The table maps each workflow to names in [CLI 1.46.0](https://github.com/forklaunch/forklaunch-js/tree/cli-v1.46.0/cli/assets/forklaunch-skills).
 
-Offline describes the scoring command. The assistant may process its output remotely under your account settings. Review the permissions before running it.
+| Workflow | CLI skills |
+|---|---|
+| forklaunch-context | cli quick-reference agents common-tasks development-guidelines imports-and-structure |
+| forklaunch-start | getting-started prereqs plan plan-eng-review plan-ceo-review studio platform-architecture |
+| forklaunch-api | framework backend-patterns rust-framework rust-service-recipes websockets-and-mappers |
+| forklaunch-auth | security compliance encryption-key-rotation |
+| forklaunch-client | frontend-patterns design-system expo-mobile tanstack vercel-frontend integrations |
+| forklaunch-deploy | deploy-mode deployment-approvals infra infrastructure-and-utilities managed-app-repo managed-apps managed-provisioning managed-relay |
+| forklaunch-monitor | observability investigator score score-self-heal |
+
+Only on explicit request in a trusted workspace, use the installed CLI with host approvals. Never install software. Explain any writes before asking for permission. For claude, preview forklaunch context --agent claude --path NEW_EMPTY_DIRECTORY only when help lists claude. The destination inside it is .claude/skills/.
+
+Check `forklaunch context --help` first. When supported, `forklaunch context --print framework` retrieves one reference without exporting. Older versions can export to an empty staging folder using the Claude target. Review differences before copying any files. Existing CLI targets may overwrite files.
 
 ## Privacy and scope
 
-The package contains instructions and examples. It includes no hooks, executable scripts, telemetry, credentials or remote services. Your assistant processes the content you provide under its own settings. No ForkLaunch account is needed for these skills. A report card cannot certify compliance or authorize deployment.
-
-## License
-
-Scope and brand notice
-
-The MIT License covers this package’s plugin instructions, manifests, documentation and examples. ForkLaunch names, trademarks, logos and other brand assets are excluded. Forklift Technologies, Inc. reserves all rights in those assets. The bundled icon identifies the official ForkLaunch package. No trademark rights or endorsement are granted. The ForkLaunch CLI and hosted platform are separate products governed by their own terms.
-
-## Support
-
-Contact [ForkLaunch support](https://www.forklaunch.com/contact) or support@forklaunch.com. Include the plugin version, host and a redacted description of what happened.
-
-[Privacy](https://www.forklaunch.com/privacy) · [Terms](https://www.forklaunch.com/terms) · [License](LICENSE)
+No bundled code, hooks, MCP servers or sign-in. Use redacted examples. Your assistant provider may process supplied text and tool output. An explicitly requested local check can use `forklaunch score --offline --json`. Offline scoring does not make the assistant offline. This plugin cannot certify compliance or approve releases. See [license and brand rights](LICENSE).

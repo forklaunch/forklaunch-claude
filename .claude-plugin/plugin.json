@@ -1,7 +1,5 @@
 {
   "name": "forklaunch",
-  "version": "0.2.0",
-  "description": "Read a ForkLaunch report card, identify gaps in coverage and compare two releases before deciding what to verify next. You can also run an offline check in a trusted project with the ForkLaunch CLI.",
   "author": {
     "name": "ForkLaunch",
     "url": "https://www.forklaunch.com"
@@ -10,10 +8,13 @@
   "license": "MIT",
   "displayName": "ForkLaunch",
   "repository": "https://github.com/forklaunch/forklaunch-claude",
+  "version": "1.46.0",
+  "description": "Plan a ForkLaunch app, design APIs and access controls, prepare a deployment and compare release reports. Get a step-by-step plan from a description or redacted example. Use version-specific guidance from forklaunch context when available.",
   "keywords": [
     "forklaunch",
-    "release-readiness",
-    "report-cards",
-    "developer-tools"
+    "cli",
+    "developer-tools",
+    "deployment",
+    "release-readiness"
   ]
 }
